@@ -11,12 +11,7 @@ export interface Props {
 
 const canonicalURL = getCanonicalURL(Astro);
 
-const {
-  title,
-  description,
-  permalink = canonicalURL,
-  lang,
-} = Astro.props as Props;
+const { title, description, permalink = canonicalURL, lang } = Astro.props as Props;
 
 const ogImage = new URL(canonicalURL.origin);
 ogImage.pathname = '/assets/og-img.png';
@@ -25,37 +20,35 @@ ogImage.pathname = '/assets/og-img.png';
 const linkRelAlternateProps = generateLinkRelAlternateProps(lang, canonicalURL);
 ---
 
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="created" content={import.meta.env.PUBLIC_BUILD_DATE} />
-<meta name="title" content={title} />
-<meta name="description" content={description} />
+<meta charset='utf-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+<meta name='color-scheme' content='light dark' />
+<meta name='created' content={import.meta.env.PUBLIC_BUILD_DATE} />
+<meta name='title' content={title} />
+<meta name='description' content={description} />
 <title>{title}</title>
-<link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+<link rel='icon' type='image/x-icon' href='/assets/favicon.ico' />
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content={permalink} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={ogImage.href} />
-<meta property="og:type" content="website" />
-<meta property="og:image:width" content="200" />
-<meta property="og:image:height" content="200" />
+<meta property='og:type' content='website' />
+<meta property='og:url' content={permalink} />
+<meta property='og:title' content={title} />
+<meta property='og:description' content={description} />
+<meta property='og:image' content={ogImage.href} />
+<meta property='og:type' content='website' />
+<meta property='og:image:width' content='200' />
+<meta property='og:image:height' content='200' />
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={permalink} />
-<meta property="twitter:title" content={title} />
-<meta name="twitter:site" content={import.meta.env.PUBLIC_TWITTER_HANDLE} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={ogImage.href} />
-<meta
-  property="twitter:image:alt"
-  content="RomaJS, il meetup javascript di Roma"
-/>
+<meta property='twitter:card' content='summary_large_image' />
+<meta property='twitter:url' content={permalink} />
+<meta property='twitter:title' content={title} />
+<meta name='twitter:site' content={import.meta.env.PUBLIC_TWITTER_HANDLE} />
+<meta property='twitter:description' content={description} />
+<meta property='twitter:image' content={ogImage.href} />
+<meta property='twitter:image:alt' content='RomaJS, il meetup javascript di Roma' />
 <>
   {
     linkRelAlternateProps.map(({ hreflang, href }) => (
-      <link rel="alternate" href={href} hreflang={hreflang} />
+      <link rel='alternate' href={href} hreflang={hreflang} />
     ))
   }
 </>

@@ -1,24 +1,28 @@
+import type { Lang } from '@i18n/types';
+
 import {
   createEffect,
+  createMemo,
   createSignal,
   For,
   onCleanup,
   Show,
   type JSX,
-  createMemo,
 } from 'solid-js';
+
 import {
   LangSelector,
   type LangSelectorProps,
 } from 'components/LangSelector/LangSelector';
-import hamburgerMenuOpenImg from 'media/hamburger-menu-open.svg';
+import { ColorSchemeSwitcher } from 'components/ColorSchemeSwitcher/ColorSchemeSwitcher';
 import hamburgerMenuCloseImg from 'media/hamburger-menu-closed.svg';
-import styles from './navbar.module.scss';
+import hamburgerMenuOpenImg from 'media/hamburger-menu-open.svg';
 import { createAppBreakpoints } from 'utils/media-queries';
 import { navbarLinks, preventSelfNavigation, socialLinks } from 'utils/routing';
-import type { Lang } from '@i18n/types';
-import { menuBtnId, type NavbarMessages } from './helpers';
+
 import { BrandMenuArea } from './components/BrandMenuArea';
+import { menuBtnId, type NavbarMessages } from './helpers';
+import styles from './navbar.module.scss';
 
 export interface NavbarProps {
   lang: Lang;
@@ -90,6 +94,7 @@ export function Navbar(props: NavbarProps): JSX.Element {
           </Show>
         </menu>
         <menu class={styles.rightSide}>
+          <ColorSchemeSwitcher />
           <button
             id={menuBtnId}
             aria-label={props.messages.openMenu}

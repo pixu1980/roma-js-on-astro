@@ -24,15 +24,15 @@
   }
 
   &.btn-secondary {
-    --btn-color: var(--text-secondary);
+    --btn-color: var(--btn-accent-color);
     --btn-border-color: var(--bg-secondary);
     --btn-bg-color: var(--bg-secondary);
     --btn-accent: var(--text-primary);
   }
 
   &.btn-tertiary {
-    --btn-color: var(--text-primary);
-    --btn-border-color: var(--text-primary);
+    --btn-color: var(--btn-accent-color);
+    --btn-border-color: var(--btn-accent-color);
     --btn-bg-color: var(--text-secondary);
     --btn-accent: var(--text-secondary);
   }
@@ -55,14 +55,14 @@ button.btn:not(:disabled) {
 
 .btn[aria-current='page'],
 .btn[aria-current='page']:active {
-  color: var(--btn-accent);
+  color: var(--btn-accent-color);
   border-color: var(--btn-color);
   background-color: var(--btn-color);
 }
 
 @media (hover: hover) {
   .btn:hover {
-    color: var(--btn-accent);
+    color: var(--btn-accent-color);
     border-color: var(--btn-color);
     background-color: var(--btn-color);
   }

@@ -26,82 +26,62 @@ export interface Props extends BaseHeadProps {
   sections: HpContent['sections'];
 }
 
-const {
-  title,
-  description,
-  lang = 'en',
-  urlMap,
-  sections,
-} = Astro.props as Props;
+const { title, description, lang = 'en', urlMap, sections } = Astro.props as Props;
 
 const canonicalURL = getCanonicalURL(Astro);
-const hrefByEventSlug: Record<string, string | undefined> =
-  eventsMetadata.hrefByEventSlug;
+const hrefByEventSlug: Record<string, string | undefined> = eventsMetadata.hrefByEventSlug;
 const relativePageUrl =
-  canonicalURL.pathname.replace(/([^/]+)\/$/g, '$1') +
-  canonicalURL.search +
-  canonicalURL.hash;
+  canonicalURL.pathname.replace(/([^/]+)\/$/g, '$1') + canonicalURL.search + canonicalURL.hash;
 
 const l10n = await createTranslate(lang);
 ---
 
-<html lang={lang} class="rmjs-yellow-black-theme">
+<html lang={lang}>
   <head>
     <BaseHead lang={lang} title={title} description={description} />
-    <slot name="head" />
+    <slot name='head' />
     <ClientRouter />
   </head>
 
   <body class={styles.wallpaper}>
-    <main class="main">
-      <SkipToMainContent
-        client:load
-        targetId={h1HeadingDomId}
-        label={l10n('skipToMainContent')}
-      />
-      <Navbar
-        client:load
-        lang={lang}
-        urlMap={urlMap}
-        relativePageUrl={relativePageUrl}
-        messages={getNavbarMessages(l10n)}
-      />
-      <div class="hp-wrapper">
-        <section class="hp-section logo-hero">
-          <BrandLogo class="logo" />
-          <div class="logo-hero__text hero">
-            <h1 id={h1HeadingDomId} tabindex="-1" class="h-1">{title}</h1><span
-              class="h-1">{description}</span
+    <SkipToMainContent client:load targetId={h1HeadingDomId} label={l10n('skipToMainContent')} />
+    <Navbar
+      client:load
+      lang={lang}
+      urlMap={urlMap}
+      relativePageUrl={relativePageUrl}
+      messages={getNavbarMessages(l10n)}
+    />
+    <main class='main'>
+      <div class='hp-wrapper'>
+        <section class='hp-section logo-hero'>
+          <BrandLogo class='logo' />
+          <div class='logo-hero__text hero'>
+            <h1 id={h1HeadingDomId} tabindex='-1' class='h-1'>{title}</h1><span class='h-1'
+              >{description}</span
             >
           </div>
           <a
-            class="btn btn-secondary slack-link h-1"
-            rel="noopener noreferrer"
-            target="_blank"
-            href={socialLinks.discord.href}
-          >
+            class='btn btn-secondary slack-link h-1'
+            rel='noopener noreferrer'
+            target='_blank'
+            href={socialLinks.discord.href}>
             {l10n('ctaJoinDiscordCta')}{' '}
-            <img
-              width="24"
-              height="24"
-              src={socialLinks.discord.iconHref.src}
-              alt=""
-              aria-hidden="true"
-            />
+            <img width='24' height='24' src={socialLinks.discord.iconHref.src} alt='' aria-hidden='true' />
           </a>
         </section>
         {
           sections.map((section) => (
-            <section class="arrow-box hp-section">
-              <h2 class="h-2 h-dynamic">{section.heading}</h2>
+            <section class='arrow-box hp-section'>
+              <h2 class='h-2 h-dynamic'>{section.heading}</h2>
               {section.body.map((body) => {
                 const slug = createSlug(body);
                 const href: string | undefined = hrefByEventSlug[slug];
 
                 return (
-                  <p class="h-2 h-dynamic">
+                  <p class='h-2 h-dynamic'>
                     {href ? (
-                      <a class="hp-link" href={href}>
+                      <a class='hp-link' href={href}>
                         {body}
                       </a>
                     ) : (
@@ -111,29 +91,24 @@ const l10n = await createTranslate(lang);
                 );
               })}
               {section.startDate && (
-                <time
-                  class="h-2 h-dynamic"
-                  datetime={section.startDate.dateTime}
-                >
+                <time class='h-2 h-dynamic' datetime={section.startDate.dateTime}>
                   {section.startDate.label}
                 </time>
               )}
-              <div class="hp-section-links">
+              <div class='hp-section-links'>
                 {!!section.cta && (
                   <a
-                    class="btn btn-outline btn-tertiary"
+                    class='btn btn-outline btn-tertiary'
                     href={section.cta.href}
-                    hreflang={section.cta.lang || undefined}
-                  >
+                    hreflang={section.cta.lang || undefined}>
                     {section.cta.text}
                   </a>
                 )}
                 {!!section.venue && (
                   <a
-                    class="btn btn-outline btn-tertiary"
+                    class='btn btn-outline btn-tertiary'
                     href={section.venue.href}
-                    hreflang={section.venue.lang || undefined}
-                  >
+                    hreflang={section.venue.lang || undefined}>
                     {section.venue.text}
                   </a>
                 )}
@@ -143,8 +118,8 @@ const l10n = await createTranslate(lang);
         }
       </div>
       <slot />
-      <div class="cfp-wrapper">
-        <p class="h-2">
+      <div class='cfp-wrapper'>
+        <p class='h-2'>
           <CFPCta
             style={{
               '--cta-bg': 'var(--text-secondary)',
@@ -153,16 +128,16 @@ const l10n = await createTranslate(lang);
           >
         </p>
       </div>
-      <section class="contacts-cta">
-        <p class="h-2">{l10n('ctaDiscussWebDev')}</p>
-        <p class="h-2">{l10n('ctaSeePreviousTalks')}</p>
-        <h2 class="h-1">{l10n('ctaContacts')}</h2>
+      <section class='contacts-cta'>
+        <p class='h-2'>{l10n('ctaDiscussWebDev')}</p>
+        <p class='h-2'>{l10n('ctaSeePreviousTalks')}</p>
+        <h2 class='h-1'>{l10n('ctaContacts')}</h2>
       </section>
       <footer>
         <SocialLinksList />
       </footer>
     </main>
-    <slot name="after" />
+    <slot name='after' />
     <BuildInfo />
   </body>
 </html>

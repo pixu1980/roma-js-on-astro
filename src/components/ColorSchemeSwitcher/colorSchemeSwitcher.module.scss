@@ -1,0 +1,58 @@
+@use '../../styles/mixins/breakpoints' as br;
+
+.colorSchemeSwitcher {
+  display: inline-flex;
+  flex-flow: row nowrap;
+
+  border-radius: 5px;
+  margin: 0 0.5rem;
+
+  background-color: var(--color-dark-100);
+
+  overflow: hidden;
+
+  label {
+    position: relative;
+
+    display: inline-flex;
+    place-content: center;
+    place-items: center;
+
+    padding: 0.5rem;
+
+    @include br.media-breakpoint-up(lg) {
+      padding: 0 0.3rem;
+    }
+
+    input {
+      position: absolute;
+
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      border: 0;
+      margin: -1px;
+
+      overflow: hidden;
+      white-space: nowrap;
+
+      clip: rect(0, 0, 0, 0);
+    }
+
+    svg {
+      inline-size: 20px;
+      block-size: 20px;
+      fill: var(--color-light-100);
+    }
+
+    &:has(:checked) {
+      background-color: var(--color-dark-200);
+    }
+  }
+
+  &:focus-within {
+    outline: 3px solid hsl(180, 40%, 41%);
+    outline-offset: 3px;
+    z-index: 2;
+  }
+}
