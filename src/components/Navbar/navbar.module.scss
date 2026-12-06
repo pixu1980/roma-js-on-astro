@@ -163,12 +163,20 @@ menu {
 
   :global(.btn.btn-small) {
     img {
-      filter: invert(1);
+      filter: none;
+
+      @media (prefers-color-scheme: dark) {
+        filter: invert(1);
+      }
     }
 
     &:hover {
       img {
-        filter: invert(0);
+        filter: invert(1);
+
+        @media (prefers-color-scheme: dark) {
+          filter: none;
+        }
       }
     }
   }

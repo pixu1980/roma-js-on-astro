@@ -1,7 +1,7 @@
 .link {
   appearance: none;
   font-weight: 500;
-  color: var(--accent-primary);
+  color: var(--accent-text);
   text-decoration: underline;
   border: none;
   cursor: pointer;
@@ -10,7 +10,7 @@
   background: transparent;
 
   &:focus-visible {
-    outline: var(--accent-primary) auto 1px;
+    outline: var(--accent-text) auto 1px;
   }
 }
 

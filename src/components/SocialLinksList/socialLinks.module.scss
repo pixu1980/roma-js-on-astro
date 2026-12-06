@@ -33,7 +33,12 @@
   img {
     width: var(--icon-size);
     height: var(--icon-size);
-    filter: invert(1);
+    /* Source icons are dark; invert only when the used scheme is dark. */
+    filter: none;
+
+    @media (prefers-color-scheme: dark) {
+      filter: invert(1);
+    }
   }
 
   @include br.media-breakpoint-up(lg) {

@@ -32,5 +32,9 @@
   "pastEvents": "Previous events",
   "homepage": "home",
   "aboutPage": "about",
-  "blog": "blog"
+  "blog": "blog",
+  "colorSchemeSwitcher": "Color scheme",
+  "colorSchemeSystem": "Use system color scheme",
+  "colorSchemeLight": "Use light color scheme",
+  "colorSchemeDark": "Use dark color scheme"
 }

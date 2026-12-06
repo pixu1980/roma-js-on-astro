@@ -13,6 +13,10 @@ const l10nKeys = [
   'homepage',
   'aboutPage',
   'blog',
+  'colorSchemeSwitcher',
+  'colorSchemeSystem',
+  'colorSchemeLight',
+  'colorSchemeDark',
 ] as const;
 
 export type NavbarMessages = Readonly<

@@ -37,7 +37,8 @@ export default defineConfig({
     timezoneId: 'Europe/Rome',
   },
 
-  /* Configure projects for major browsers */
+  /* Configure projects for major browsers (chromium / safari / firefox).
+   * Mobile-first: Pixel 7 + iPhone ship alongside desktop engines. */
   projects: [
     {
       name: 'chromium',
@@ -48,6 +49,10 @@ export default defineConfig({
       use: { ...devices['Pixel 7'], isMobile: true },
     },
     {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
+    {
       name: 'Mobile Safari(iPhone)',
       use: { ...devices['iPhone 15 Pro'], isMobile: true },
     },
@@ -55,16 +60,14 @@ export default defineConfig({
       name: 'Firefox desktop',
       use: { ...devices['Desktop Firefox'] },
     },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
+    {
+      name: 'Mobile Firefox',
+      // Firefox rejects Playwright's isMobile / mobile emulation flags.
+      use: {
+        browserName: 'firefox',
+        viewport: { width: 412, height: 839 },
+      },
+    },
   ],
 
   /* Run your local dev server before starting the tests */

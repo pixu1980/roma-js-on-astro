@@ -115,13 +115,22 @@
   }
 
   img {
-    filter: invert(1);
+    /* Dark glyph on light surfaces; invert on dark surfaces / hover swap. */
+    filter: none;
     margin-left: 0.2rem;
+
+    @media (prefers-color-scheme: dark) {
+      filter: invert(1);
+    }
   }
 
   @media (hover: hover) {
     &:hover img {
-      filter: invert(0);
+      filter: invert(1);
+
+      @media (prefers-color-scheme: dark) {
+        filter: none;
+      }
     }
   }
 }

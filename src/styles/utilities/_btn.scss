@@ -16,29 +16,39 @@
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   -webkit-tap-highlight-color: transparent;
 
+  /*
+   * Inverted state (hover, current page): the accent color becomes the
+   * background and the accent background color becomes the text, so the pair
+   * keeps its contrast in both color schemes.
+   */
+  --btn-hover-bg-color: var(--btn-accent-color);
+  --btn-hover-color: var(--btn-accent-background-color);
+
   &.btn-primary {
+    /* Brand surface (yellow in both schemes): text must stay dark. */
     --btn-color: var(--text-primary);
     --btn-border-color: transparent;
     --btn-bg-color: transparent;
-    --btn-accent: var(--text-secondary);
+    --btn-hover-bg-color: var(--text-primary);
+    --btn-hover-color: var(--color-light-100);
   }
 
   &.btn-secondary {
     --btn-color: var(--btn-accent-color);
     --btn-border-color: var(--bg-secondary);
     --btn-bg-color: var(--bg-secondary);
-    --btn-accent: var(--text-primary);
   }
 
   &.btn-tertiary {
-    --btn-color: var(--btn-accent-color);
+    --btn-color: var(--btn-accent-background-color);
     --btn-border-color: var(--btn-accent-color);
-    --btn-bg-color: var(--text-secondary);
-    --btn-accent: var(--text-secondary);
+    --btn-bg-color: var(--btn-accent-color);
+    --btn-hover-bg-color: var(--btn-accent-background-color);
+    --btn-hover-color: var(--btn-accent-color);
   }
 
   &.btn-outline {
-    border-color: currentColor;
+    border-color: var(--btn-border-color, currentColor);
   }
 
   &.btn-small {
@@ -55,15 +65,15 @@ button.btn:not(:disabled) {
 
 .btn[aria-current='page'],
 .btn[aria-current='page']:active {
-  color: var(--btn-accent-color);
-  border-color: var(--btn-color);
-  background-color: var(--btn-color);
+  color: var(--btn-hover-color);
+  border-color: var(--btn-hover-bg-color);
+  background-color: var(--btn-hover-bg-color);
 }
 
 @media (hover: hover) {
   .btn:hover {
-    color: var(--btn-accent-color);
-    border-color: var(--btn-color);
-    background-color: var(--btn-color);
+    color: var(--btn-hover-color);
+    border-color: var(--btn-hover-bg-color);
+    background-color: var(--btn-hover-bg-color);
   }
 }

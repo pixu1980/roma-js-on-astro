@@ -23,6 +23,20 @@ const linkRelAlternateProps = generateLinkRelAlternateProps(lang, canonicalURL);
 <meta charset='utf-8' />
 <meta name='viewport' content='width=device-width, initial-scale=1.0' />
 <meta name='color-scheme' content='light dark' />
+{/* Apply persisted preference before first paint to avoid a wrong-theme flash. */}
+<script is:inline>
+  (() => {
+    try {
+      const scheme = localStorage.getItem('color-scheme');
+      if (!scheme) return;
+      document.documentElement.style.colorScheme = scheme;
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute('content', scheme);
+    } catch {
+      /* localStorage can throw in privacy modes */
+    }
+  })();
+</script>
 <meta name='created' content={import.meta.env.PUBLIC_BUILD_DATE} />
 <meta name='title' content={title} />
 <meta name='description' content={description} />

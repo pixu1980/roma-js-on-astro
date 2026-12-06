@@ -4,8 +4,11 @@
   display: inline-flex;
   flex-flow: row nowrap;
 
+  border: none;
   border-radius: 5px;
   margin: 0 0.5rem;
+  padding: 0;
+  min-inline-size: 0;
 
   background-color: var(--color-dark-100);
 
@@ -18,9 +21,14 @@
     place-content: center;
     place-items: center;
 
+    /* Mobile-first: meet WCAG 2.5.5 target size (44×44 CSS px). */
+    min-inline-size: 44px;
+    min-block-size: 44px;
     padding: 0.5rem;
 
     @include br.media-breakpoint-up(lg) {
+      min-inline-size: 36px;
+      min-block-size: 36px;
       padding: 0 0.3rem;
     }
 

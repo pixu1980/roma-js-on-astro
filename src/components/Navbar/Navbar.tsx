@@ -94,7 +94,14 @@ export function Navbar(props: NavbarProps): JSX.Element {
           </Show>
         </menu>
         <menu class={styles.rightSide}>
-          <ColorSchemeSwitcher />
+          <ColorSchemeSwitcher
+            messages={{
+              colorSchemeSwitcher: props.messages.colorSchemeSwitcher,
+              colorSchemeSystem: props.messages.colorSchemeSystem,
+              colorSchemeLight: props.messages.colorSchemeLight,
+              colorSchemeDark: props.messages.colorSchemeDark,
+            }}
+          />
           <button
             id={menuBtnId}
             aria-label={props.messages.openMenu}

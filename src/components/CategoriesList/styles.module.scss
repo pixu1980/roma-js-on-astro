@@ -19,7 +19,7 @@
 
 .category {
   composes: overflow-hidden d-inline-flex m-0 no-touch-highlight from global;
-  color: var(--accent-primary);
+  color: var(--accent-text);
   font-size: 0.8rem;
   text-decoration: none;
   justify-content: center;

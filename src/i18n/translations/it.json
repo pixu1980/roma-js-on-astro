@@ -32,5 +32,9 @@
   "pastEvents": "Eventi passati",
   "homepage": "home",
   "aboutPage": "about",
-  "blog": "blog"
+  "blog": "blog",
+  "colorSchemeSwitcher": "Schema colori",
+  "colorSchemeSystem": "Usa lo schema colori di sistema",
+  "colorSchemeLight": "Usa lo schema colori chiaro",
+  "colorSchemeDark": "Usa lo schema colori scuro"
 }
