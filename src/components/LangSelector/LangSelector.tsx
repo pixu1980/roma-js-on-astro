@@ -46,7 +46,7 @@ export function LangSelector(props: LangSelectorProps) {
                 href={altUrl}
                 hreflang={lang}
                 lang={lang}
-                aria-label={props.messages[langToLabelMap[lang]]}
+                aria-label={`${lang} — ${props.messages[langToLabelMap[lang]]}`}
               >
                 {lang}
               </a>

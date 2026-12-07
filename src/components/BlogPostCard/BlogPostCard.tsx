@@ -19,18 +19,15 @@ export function BlogPostCard(props: BlogPostCardProps): JSX.Element {
     ...local.classList,
   });
 
+  const createdAtDate = () => local.post.data.createdAt.split('T')[0];
+
   return (
-    <a
-      classList={{ [styles.link]: true }}
-      href={getBlogPostLink(local.post)}
-      aria-label={[local.post.data.title, local.post.data.author].join(', ')}
-    >
-      <section classList={classList()} aria-hidden="true" {...otherProps}>
+    <a classList={{ [styles.link]: true }} href={getBlogPostLink(local.post)}>
+      <section classList={classList()} {...otherProps}>
         <h2 class={styles.heading}>{local.post.data.title}</h2>
-        <div class={styles.infoRow}>
-          <time dateTime={local.post.data.createdAt}>
-            {local.post.data.createdAt.split('T')[0]}
-          </time>
+        {/* Meta is supplementary; keep the accessible name = title (visible). */}
+        <div class={styles.infoRow} aria-hidden="true">
+          <time dateTime={local.post.data.createdAt}>{createdAtDate()}</time>
           {' - '}
           <span>{local.post.data.author}</span>
         </div>

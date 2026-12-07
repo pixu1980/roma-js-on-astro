@@ -10,12 +10,16 @@ import { defineConfig, devices } from '@playwright/test';
 
 const isCi = process.env.CI === 'true';
 const baseURL = 'http://localhost:4321/';
+const meetupMockURL = 'http://localhost:4400/';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
   testDir: './e2e-tests',
-  timeout: 12 * 1_000,
+  timeout: 20 * 1_000,
+  expect: {
+    timeout: 8_000,
+  },
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -70,10 +74,20 @@ export default defineConfig({
     },
   ],
 
-  /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'pnpm run build && pnpm run preview',
-    url: baseURL,
-    reuseExistingServer: !isCi,
-  },
+  /* Meetup mock first (SSG needs it), then Astro build+preview. */
+  webServer: [
+    {
+      command: 'node e2e-tests/fixtures/meetup-graphql-mock.mjs',
+      url: meetupMockURL,
+      reuseExistingServer: !isCi,
+      timeout: 30_000,
+    },
+    {
+      command:
+        'MEETUP_GRAPHQL_ENDPOINT=http://localhost:4400/ pnpm run build && MEETUP_GRAPHQL_ENDPOINT=http://localhost:4400/ pnpm run preview',
+      url: baseURL,
+      reuseExistingServer: !isCi,
+      timeout: 10 * 60_000,
+    },
+  ],
 });

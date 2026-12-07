@@ -59,7 +59,7 @@
   }
 
   &:focus-within {
-    outline: 3px solid hsl(180, 40%, 41%);
+    outline: 3px solid var(--focus-ring-color);
     outline-offset: 3px;
     z-index: 2;
   }

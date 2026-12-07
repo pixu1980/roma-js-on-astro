@@ -44,19 +44,19 @@ const l10n = await createTranslate(lang);
   </head>
 
   <body class={styles.wallpaper}>
-    <article class="main">
-      <SkipToMainContent
-        client:load
-        targetId={h1HeadingDomId}
-        label={l10n('skipToMainContent')}
-      />
-      <Navbar
-        client:load
-        lang={lang}
-        urlMap={null}
-        relativePageUrl={relativePageUrl}
-        messages={getNavbarMessages(l10n)}
-      />
+    <SkipToMainContent
+      client:load
+      targetId={h1HeadingDomId}
+      label={l10n('skipToMainContent')}
+    />
+    <Navbar
+      client:load
+      lang={lang}
+      urlMap={null}
+      relativePageUrl={relativePageUrl}
+      messages={getNavbarMessages(l10n)}
+    />
+    <main class="main">
       <SlantedHeader
         {...slantedHeaderH1Config}
         title={title}
@@ -74,7 +74,7 @@ const l10n = await createTranslate(lang);
         <slot />
       </div>
       <footer><SocialLinksList /></footer>
-    </article>
+    </main>
     <slot name="after" />
     <BuildInfo />
   </body>

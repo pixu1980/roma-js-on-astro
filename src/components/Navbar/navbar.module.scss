@@ -163,20 +163,13 @@ menu {
 
   :global(.btn.btn-small) {
     img {
-      filter: none;
-
-      @media (prefers-color-scheme: dark) {
-        filter: invert(1);
-      }
+      filter: invert(var(--icon-invert));
     }
 
     &:hover {
       img {
-        filter: invert(1);
-
-        @media (prefers-color-scheme: dark) {
-          filter: none;
-        }
+        /* Swap invert on hover so the glyph stays visible on the inverted btn. */
+        filter: invert(calc(1 - var(--icon-invert)));
       }
     }
   }

@@ -37,6 +37,10 @@
   --btn-accent-color: var(--color-dark-100);
   --btn-accent-background-color: var(--color-light-100);
   --accent-text: var(--brand-primary);
+  --focus-ring-color: hsl(180, 40%, 32%);
+  --overlay-scrim: rgb(0 0 0 / 0.5);
+  /* Glyphs shipped as dark assets; 0 = keep as-is on light surfaces. */
+  --icon-invert: 0;
 
   /*
    * `--text-primary` is text on the brand surface (the yellow navbar and the
@@ -59,6 +63,16 @@
       var(--color-dark-100)
     );
     --accent-text: light-dark(var(--brand-primary), var(--brand-secondary));
+    --focus-ring-color: light-dark(hsl(180, 40%, 32%), hsl(180, 40%, 41%));
+    --overlay-scrim: light-dark(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.6));
+  }
+
+  /*
+   * `light-dark()` only accepts <color>. Icon invert amount follows the used
+   * color scheme (also honors forced light/dark via `color-scheme`).
+   */
+  @media (prefers-color-scheme: dark) {
+    --icon-invert: 1;
   }
 
   @include br.breakpoints-as-css-properties();

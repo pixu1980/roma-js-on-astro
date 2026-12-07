@@ -1,5 +1,5 @@
 .modal::backdrop {
-  background: rgb(0, 0, 0, 0.5);
+  background: var(--overlay-scrim);
   touch-action: none; /* prevent scroll on iOS when modal is open */
 }
 
